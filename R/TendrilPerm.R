@@ -100,8 +100,8 @@ TendrilPerm <- function(tendril, PermTerm, n.perm=100, perm.from.day=1, pi.low=0
                              PermTreat=sample(SubjList[, treatment])) # Draw from actual distribution of treatments
     }
 
-    data <- data %>% dplyr::mutate_if(is.factor, as.character)
-    PermData <- PermData %>% dplyr::mutate_if(is.factor, as.character)
+    data <- data %>% dplyr::mutate(dplyr::across(tidyselect::where(is.factor), as.character))
+    PermData <- PermData %>% dplyr::mutate(dplyr::across(tidyselect::where(is.factor), as.character))
     permdf <- dplyr::left_join(data, PermData, by = c("Unique.Subject.Identifier" = "SubjID"))
     permdf$Treat[perm.nr]<-as.character(permdf$PermTreat[perm.nr])
     permdf$StartDay<-as.integer(permdf$StartDay)

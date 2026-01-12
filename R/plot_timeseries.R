@@ -51,7 +51,8 @@ plot_timeseries <- function(tendril, term=NULL) {
   }
 
   time.grp <- dplyr::group_by(time.s.2, Terms)
-  time.grp <- dplyr::mutate_at(time.grp, 3:4, cum.na)
+  treat_cols <- setdiff(names(time.s.2), c("Terms", "StartDay"))
+  time.grp <- dplyr::mutate(time.grp, dplyr::across(dplyr::all_of(treat_cols), cum.na))
   time.s.2 <- dplyr::ungroup(time.grp)
   time.s.2 <- as.data.frame(time.s.2)
 

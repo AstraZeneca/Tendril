@@ -33,7 +33,8 @@ Imports:
     scales,
     graphics,
     grDevices,
-    plotly
+    plotly,
+    tidyselect
 RoxygenNote: 6.1.1
 Suggests:
     testthat,
