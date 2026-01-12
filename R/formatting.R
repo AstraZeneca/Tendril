@@ -1,8 +1,8 @@
 dataSetup <- function(data, rotations, Unique.Subject.Identifier, Terms, Treat, StartDay){
-  data <- dplyr::rename_(data, "Unique.Subject.Identifier" = Unique.Subject.Identifier)
-  data <- dplyr::rename_(data, "Terms" = Terms)
-  data <- dplyr::rename_(data, "Treat" = Treat)
-  data <- dplyr::rename_(data, "StartDay" = StartDay)
+  data <- dplyr::rename(data, "Unique.Subject.Identifier" = dplyr::all_of(Unique.Subject.Identifier))
+  data <- dplyr::rename(data, "Terms" = dplyr::all_of(Terms))
+  data <- dplyr::rename(data, "Treat" = dplyr::all_of(Treat))
+  data <- dplyr::rename(data, "StartDay" = dplyr::all_of(StartDay))
   data <- plyr::mutate(data, rot.factor = rotations)
   return(data)
 }
@@ -32,8 +32,8 @@ joinData <- function(dataset1, dataset2, Tag){
   #with different levels
   `%>%` <- magrittr::`%>%`
 
-  dataset1 <- dataset1 %>% dplyr::mutate_if(is.factor, as.character)
-  dataset2 <- dataset2 %>% dplyr::mutate_if(is.factor, as.character)
+  dataset1 <- dataset1 %>% dplyr::mutate(dplyr::across(tidyselect::where(is.factor), as.character))
+  dataset2 <- dataset2 %>% dplyr::mutate(dplyr::across(tidyselect::where(is.factor), as.character))
   dataset1$col.id<-as.numeric(dataset1$col.id)
   dataset2$col.id<-as.numeric(dataset2$col.id)
   joined <- dplyr::left_join(dataset1, dataset2, by = c("col.id" = "col.id"))
